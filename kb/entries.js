@@ -30,6 +30,36 @@ window.KB_ENTRIES = [
     ]
   },
   {
+    id: "2026-11-29-hp-laserjet-m127fn-mac-job-stuck-printing",
+    date: "2026-11-29",
+    title: "HP LaserJet Pro MFP M127fn: Mac print job stuck on \"Printing 1 of 1\" (Generic PostScript driver)",
+    device: "HP LaserJet Pro MFP M127fn on a Mac",
+    os: "macOS",
+    category: "Printing",
+    symptoms: [
+      "The print job is sent but never prints. The queue shows \"Printing 1 of 1, Waiting for job to complete\" with a full progress bar",
+      "The same printer prints from other computers and from an Android phone",
+      "In Printers & Scanners, the printer shows Kind: Generic PostScript Printer",
+      "In the Add Printer window, the Use list offers only Auto Select, Generic PostScript, Generic PCL, Select Software and Other. AirPrint is not listed"
+    ],
+    cause: "The Mac added the printer with the Generic PostScript driver. HP's data sheet lists PCLm as the standard print language of this model, not PostScript, so the printer does not understand what the Mac sends. This is the likely cause. Replacing the driver with a driverless IPP Everywhere queue fixed it.",
+    fix: [
+      "Cancel the stuck job in the print queue.",
+      "Open System Settings > Printers & Scanners. Select the printer and click Remove Printer. (Optional check first: Kind shows the driver in use.)",
+      "Find the printer's IP address on its network menu or configuration report. Better still, reserve this address for the printer in the router (DHCP reservation) so it does not change.",
+      "Open Terminal and add the printer driverless. Replace PRINTER_IP with the printer's IP address: lpadmin -p HP_M127fn -E -v \"ipp://PRINTER_IP/ipp/print\" -m everywhere",
+      "Send a test page: echo \"Test page\" | lp -d HP_M127fn",
+      "Open the printer in Printers & Scanners and check Kind. It now shows IPP Everywhere instead of Generic PostScript Printer. Print the real document.",
+      "If the command gives an error, open the printer's web page at its IP address in a browser, check that AirPrint is on under Networking, and run the command again.",
+      "Optional: turn off Share this printer on the network if you do not need it. It clears the yellow warning in the printer settings."
+    ],
+    tags: [
+      "hp", "hp laserjet pro mfp m127fn", "m127fn", "m127", "mac", "macos", "printer not printing",
+      "print job stuck", "waiting for job to complete", "generic postscript", "airprint", "ipp everywhere",
+      "driverless", "lpadmin", "terminal", "printers & scanners"
+    ]
+  },
+  {
     id: "2026-11-27-surface-laptop-go-3-no-bootable-os",
     date: "2026-11-27",
     title: "Surface Laptop Go 3: \"Couldn't find a bootable operating system\" (SSD not detected)",
